@@ -1,0 +1,5 @@
+// The classic.
+print "Hello, Lumen!";
+
+var name = "world";
+print "Hello, " + name + "!";

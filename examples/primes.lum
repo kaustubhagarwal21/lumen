@@ -1,0 +1,12 @@
+// Print all primes up to 30, showing off both 'break' and 'continue'.
+for (var n = 2; n <= 30; n = n + 1) {
+  var isPrime = true;
+  for (var d = 2; d * d <= n; d = d + 1) {
+    if (n % d == 0) {
+      isPrime = false;
+      break;            // found a divisor — stop checking early
+    }
+  }
+  if (!isPrime) continue;   // skip composite numbers
+  print n;
+}

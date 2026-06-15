@@ -1,0 +1,49 @@
+// =====================================================================
+//  A quick tour of the Lumen language.
+//  Run with:  run examples\tour.lum     (or: java -cp out lumen.Lumen examples/tour.lum)
+// =====================================================================
+
+// --- values and arithmetic ---
+print 1 + 2 * 3;            // 7   (multiplication binds tighter than addition)
+print (1 + 2) * 3;          // 9
+print 17 % 5;               // 2
+print 2 < 3 and 3 < 4;      // true
+
+// --- variables ---
+var greeting = "hello";
+greeting = upper(greeting);
+print greeting;             // HELLO
+
+// --- control flow ---
+for (var i = 1; i <= 3; i = i + 1) {
+  if (i % 2 == 0) print str(i) + " is even";
+  else            print str(i) + " is odd";
+}
+
+// --- functions and recursion ---
+fun factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+print "5! = " + str(factorial(5));   // 120
+
+// --- closures ---
+fun counter() {
+  var n = 0;
+  fun tick() { n = n + 1; return n; }
+  return tick;
+}
+var c = counter();
+print c();                  // 1
+print c();                  // 2
+
+// --- lists ---
+var xs = [3, 1, 2];
+append(xs, 0);
+xs[0] = 9;
+print xs;                   // [9, 1, 2, 0]
+print "length: " + str(len(xs));
+
+// --- native functions ---
+print sqrt(144);            // 12
+print type([1, 2]);         // list

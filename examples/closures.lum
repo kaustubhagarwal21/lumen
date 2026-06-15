@@ -1,0 +1,29 @@
+// Closures: a function remembers the environment it was created in.
+
+fun makeCounter() {
+  var count = 0;
+  fun increment() {
+    count = count + 1;   // captures the enclosing 'count'
+    return count;
+  }
+  return increment;
+}
+
+var a = makeCounter();
+var b = makeCounter();   // a and b have completely independent state
+
+print a();   // 1
+print a();   // 2
+print b();   // 1  -- b's own counter
+print a();   // 3
+
+// A closure that captures a parameter: the "adder factory" pattern.
+fun adder(x) {
+  fun add(y) { return x + y; }
+  return add;
+}
+
+var add10 = adder(10);
+var add100 = adder(100);
+print add10(5);    // 15
+print add100(5);   // 105

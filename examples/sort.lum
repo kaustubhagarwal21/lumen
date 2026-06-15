@@ -1,0 +1,35 @@
+// Two classic algorithms, written in Lumen itself.
+
+// Bubble sort, in place. Returns the same list for convenience.
+fun bubbleSort(a) {
+  for (var i = 0; i < len(a); i = i + 1) {
+    for (var j = 0; j < len(a) - 1 - i; j = j + 1) {
+      if (a[j] > a[j + 1]) {
+        var tmp = a[j];
+        a[j] = a[j + 1];
+        a[j + 1] = tmp;
+      }
+    }
+  }
+  return a;
+}
+
+// Binary search over a sorted list. Returns the index, or -1 if absent.
+fun binarySearch(a, target) {
+  var lo = 0;
+  var hi = len(a) - 1;
+  while (lo <= hi) {
+    var mid = floor((lo + hi) / 2);
+    if (a[mid] == target) return mid;
+    if (a[mid] < target)  lo = mid + 1;
+    else                  hi = mid - 1;
+  }
+  return -1;
+}
+
+var data = [9, 3, 7, 1, 8, 2, 5];
+print "unsorted:    " + str(data);
+bubbleSort(data);
+print "sorted:      " + str(data);
+print "index of 7:  " + str(binarySearch(data, 7));
+print "index of 6:  " + str(binarySearch(data, 6));   // not present -> -1
