@@ -229,7 +229,8 @@ primary     → NUMBER | STRING | "true" | "false" | "nil"
 - **`break` and `continue`** with a subtlety handled correctly: in a for-loop,
   `continue` still runs the increment (so it doesn't infinite-loop), and the
   resolver rejects `break`/`continue` used outside a loop.
-- **A REPL** that prints the value of bare expressions (`> 2 + 3` → `5`).
+- **REPL expression echo**: the book's REPL runs statements; Lumen's also
+  prints the value of a bare expression (`> 2 + 3` → `5`).
 - **A 60-case test suite** (`Tests.java`) covering parsing, scoping, closures,
   lists, control flow, native functions, and both runtime and compile-time errors.
 
